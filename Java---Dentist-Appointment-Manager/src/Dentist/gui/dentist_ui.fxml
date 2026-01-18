@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.ClinicController">
+    <children>
+        <VBox spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0"
+              AnchorPane.topAnchor="10.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Dentist Manager">
+                            <font>
+                                <Font name="System Bold" size="18.0"/>
+                            </font>
+                        </Label>
+                        <HBox HBox.hgrow="ALWAYS"/>
+                        <Button mnemonicParsing="false" onAction="#handleUndo" text="Undo"/>
+                        <Button mnemonicParsing="false" onAction="#handleRedo" text="Redo"/>
+                    </children>
+                    <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                    </padding>
+                </HBox>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                    <tabs>
+                        <Tab text="Patients">
+                            <content>
+                                <AnchorPane>
+                                    <children>
+                                        <VBox spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0"
+                                              AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                                            <children>
+                                                <TableView fx:id="patientTable" VBox.vgrow="ALWAYS">
+                                                    <columns>
+                                                        <TableColumn fx:id="pIdCol" prefWidth="50.0" text="ID"/>
+                                                        <TableColumn fx:id="pNameCol" prefWidth="200.0" text="Name"/>
+                                                        <TableColumn fx:id="pEmailCol" prefWidth="200.0" text="Email"/>
+                                                        <TableColumn fx:id="pPhoneCol" prefWidth="150.0" text="Phone"/>
+                                                    </columns>
+                                                </TableView>
+                                                <HBox spacing="10.0">
+                                                    <children>
+                                                        <TextField fx:id="pNameField" promptText="Name" HBox.hgrow="ALWAYS"/>
+                                                        <TextField fx:id="pEmailField" promptText="Email" HBox.hgrow="ALWAYS"/>
+                                                        <TextField fx:id="pPhoneField" promptText="Phone" HBox.hgrow="ALWAYS"/>
+                                                    </children>
+                                                </HBox>
+                                                <HBox spacing="10.0">
+                                                    <children>
+                                                        <Button mnemonicParsing="false" onAction="#addPatient" text="Add Patient"/>
+                                                        <Button mnemonicParsing="false" onAction="#updatePatient" text="Update Selected"/>
+                                                        <Button mnemonicParsing="false" onAction="#deletePatient" text="Delete Selected"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </Tab>
+
+                        <Tab text="Appointments">
+                            <content>
+                                <AnchorPane>
+                                    <children>
+                                        <VBox spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0"
+                                              AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                                            <children>
+                                                <TableView fx:id="appointmentTable" VBox.vgrow="ALWAYS">
+                                                    <columns>
+                                                        <TableColumn fx:id="aIdCol" prefWidth="50.0" text="ID"/>
+                                                        <TableColumn fx:id="aPatIdCol" prefWidth="100.0" text="Patient ID"/>
+                                                        <TableColumn fx:id="aDateCol" prefWidth="150.0" text="Date"/>
+                                                        <TableColumn fx:id="aTimeCol" prefWidth="150.0" text="Time"/>
+                                                    </columns>
+                                                </TableView>
+                                                <HBox spacing="10.0">
+                                                    <children>
+                                                        <TextField fx:id="aPatIdField" promptText="Patient ID"/>
+                                                        <DatePicker fx:id="aDatePicker" promptText="Date"/>
+                                                        <TextField fx:id="aTimeField" promptText="Time (HH:MM)"/>
+                                                        <Button mnemonicParsing="false" onAction="#addAppointment" text="Book"/>
+                                                        <Button mnemonicParsing="false" onAction="#updateAppointment" text="Update Selected"/>
+                                                        <Button mnemonicParsing="false" onAction="#deleteAppointment" text="Cancel Selected"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </Tab>
+
+                        <Tab text="Reports">
+                            <content>
+                                <AnchorPane>
+                                    <children>
+                                        <VBox spacing="15.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0"
+                                              AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                                            <children>
+                                                <Label text="Generate Reports">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0"/>
+                                                    </font>
+                                                </Label>
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                    <children>
+                                                        <Label text="Parameter:"/>
+                                                        <TextField fx:id="reportInputField" promptText="Patient ID or Time" prefWidth="250.0"/>
+                                                    </children>
+                                                </HBox>
+                                                <HBox spacing="10.0">
+                                                    <children>
+                                                        <Button mnemonicParsing="false" onAction="#showAppointmentsForPatient" text="Appts by Patient ID"/>
+                                                        <Button mnemonicParsing="false" onAction="#showAppointmentsAtTime" text="Appts at Time"/>
+                                                        <Button mnemonicParsing="false" onAction="#showTotalAppointments" text="Total Appts per Patient"/>
+                                                    </children>
+                                                </HBox>
+                                                <Label text="Results:"/>
+                                                <TextArea fx:id="reportOutputArea" editable="false" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
